@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- RuStore Pay SDK autoinitialization reads both values (RuStorePayContentProvider). -->
+        <meta-data
+            android:name="console_app_id_value"
+            android:value="@string/rustore_pay_console_app_id" />
+        <meta-data
+            android:name="sdk_pay_scheme_value"
+            android:value="@string/rustore_pay_scheme" />
+
+        <!--
+            Bank return <scheme>://rustore/sdkPay/back. A separate activity keeps the
+            URI away from MainActivity and Expo Router; it never shows UI.
+        -->
+        <activity
+            android:name="expo.modules.rustorepay.PayReturnActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="rustore"
+                    android:path="/sdkPay/back"
+                    android:scheme="${rustorePayScheme}" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

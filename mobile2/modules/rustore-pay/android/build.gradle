@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.library'
+    id 'expo-module-gradle-plugin'
+}
+
+// Values come from android/gradle.properties written by plugins/withRuStorePay.cjs
+// (options in app.json). The build fails instead of producing an APK without them.
+def ruStoreValue = { String name, String pattern ->
+    def value = rootProject.findProperty(name)?.toString()?.trim()
+    if (!value) {
+        throw new GradleException("rustore-pay: Gradle property ${name} is missing. Configure ./plugins/withRuStorePay.cjs in app.json and run expo prebuild --clean.")
+    }
+    if (!(value ==~ pattern)) {
+        throw new GradleException("rustore-pay: Gradle property ${name} has an invalid value.")
+    }
+    return value
+}
+
+def consoleAppId = ruStoreValue('mobile2RuStoreConsoleAppId', /[0-9]+/)
+def productId = ruStoreValue('mobile2RuStoreProductId', /[A-Za-z0-9._-]+/)
+def payScheme = ruStoreValue('mobile2RuStorePayScheme', /[a-z][a-z0-9+.-]*/)
+
+android {
+    namespace 'expo.modules.rustorepay'
+    defaultConfig {
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'RUSTORE_PRODUCT_ID', "\"${productId}\""
+        buildConfigField 'String', 'RUSTORE_PAY_SCHEME', "\"${payScheme}\""
+        resValue 'string', 'rustore_pay_console_app_id', consoleAppId
+        resValue 'string', 'rustore_pay_scheme', payScheme
+        manifestPlaceholders = [rustorePayScheme: payScheme]
+    }
+    buildFeatures {
+        buildConfig true
+        resValues true
+    }
+}
+
+dependencies {
+    implementation 'ru.rustore.sdk:pay:11.2.0'
+    testImplementation 'junit:junit:4.13.2'
+}

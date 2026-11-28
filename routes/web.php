@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard')->name('home');
 
+// Privacy policy of the НейроЛог Android app (RuStore card); operator data in config/legal.php.
+Route::view('legal/privacy', 'legal.privacy')->name('legal.privacy');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [SeizureController::class, 'index'])->name('dashboard');
 

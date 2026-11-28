@@ -11,7 +11,7 @@
 | Возрастной рейтинг | 0+ |
 | Иконка 512×512 | [`assets/store/rustore-icon-512.png`](../../assets/store/rustore-icon-512.png) |
 | Скриншоты 1080×1920, по порядку | [`01-journal`](../../assets/store/screenshots/01-journal.jpg), [`02-journal-list`](../../assets/store/screenshots/02-journal-list.jpg), [`03-medications`](../../assets/store/screenshots/03-medications.jpg), [`04-report`](../../assets/store/screenshots/04-report.jpg), [`05-about`](../../assets/store/screenshots/05-about.jpg) |
-| Политика конфиденциальности | [ссылка на опубликованную `privacy-policy.md`] |
+| Политика конфиденциальности | https://seizure.godnocode.ru/legal/privacy |
 | Способ публикации | Ручная: после модерации версия не публикуется до приёмки оплаты |
 
 ## Краткое описание

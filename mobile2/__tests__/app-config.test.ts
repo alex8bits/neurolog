@@ -32,6 +32,13 @@ describe('mobile2 project identity', () => {
 
     it('allows Internet only for RuStore Pay and keeps Expo updates and emoji font loading off', () => {
         expect(appConfig.expo.android.blockedPermissions ?? []).not.toContain('android.permission.INTERNET');
+        // DOCX goes through the system save dialog (SAF): no storage, overlay or vibration permissions.
+        expect(appConfig.expo.android.blockedPermissions).toEqual(expect.arrayContaining([
+            'android.permission.READ_EXTERNAL_STORAGE',
+            'android.permission.WRITE_EXTERNAL_STORAGE',
+            'android.permission.SYSTEM_ALERT_WINDOW',
+            'android.permission.VIBRATE',
+        ]));
         expect(appConfig.expo).toMatchObject({
             updates: { enabled: false },
             plugins: expect.arrayContaining([

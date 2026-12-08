@@ -37,7 +37,7 @@
         <p class="meta">{{ $report->periodLabel() }}</p>
 
         @forelse ($report->days as $block)
-            <h2>{{ $block->label }}</h2>
+            <h2>{{ $block->heading() }}</h2>
             @if ($block->medications !== [])
                 <p>{{ implode(', ', $block->medications) }}</p>
             @endif

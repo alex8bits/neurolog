@@ -19,4 +19,15 @@ final readonly class ReportBlock
         public array $entries,
         public bool $quiet,          // true — «Без приступов»
     ) {}
+
+    /**
+     * Header line for the rendered report: a day with seizures carries their
+     * total ('25.10.2026 (3)'), a quiet run is just its date range.
+     */
+    public function heading(): string
+    {
+        return $this->quiet
+            ? $this->label
+            : sprintf('%s (%d)', $this->label, count($this->entries));
+    }
 }

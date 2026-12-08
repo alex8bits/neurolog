@@ -47,6 +47,7 @@ class SeizureDocxBuilderTest extends TestCase
         @unlink($file);
 
         $this->assertStringContainsString('Депакин &amp; Хроно', $xml);
+        $this->assertStringContainsString('10.05.2026 (1)', $xml);
         $this->assertNotFalse(@simplexml_load_string($xml));
     }
 }

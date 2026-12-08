@@ -56,7 +56,7 @@ class SeizureDocxBuilder
             if ($blockIndex > 0) {
                 $section->addTextBreak(1);   // пустая строка между блоками (требование §8)
             }
-            $section->addText($block->label, 'day-header', 'day-block');
+            $section->addText($block->heading(),'day-header', 'day-block');
             if ($block->medications !== []) {
                 $section->addText(implode(', ', $block->medications), null, 'day-block');
             }

@@ -14,7 +14,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fetchProfile } from '@/api/profile';
 import type { UserProfile } from '@/api/types';
 import { useAuth } from '@/auth/AuthContext';
-import DonateDialog from '@/components/DonateDialog';
 import { OfflinePlaceholder } from '@/components/OfflinePlaceholder';
 import { AppText } from '@/components/ui/AppText';
 import { APK_DOWNLOAD_URL } from '@/config/env';
@@ -24,7 +23,7 @@ import { useAvailableUpdate } from '@/updates/useUpdateCheck';
 
 /**
  * Вкладка «Профиль» (бывшее бургер-меню журнала): шапка с инициалом, имя и
- * email, пункты Настройки / Поддержать проект / Обратная связь и
+ * email, пункты Настройки / Обратная связь и
  * «Скачать обновление» при найденной новой версии. «Выйти» живёт в
  * настройках. Без сети — заглушка; при возврате связи профиль
  * догружается, если ещё не был получен.
@@ -37,7 +36,6 @@ export default function ProfileScreen() {
 
     // null = грузим (скелетон); ошибка меню не блокирует.
     const [profile, setProfile] = useState<UserProfile | null>(null);
-    const [donateVisible, setDonateVisible] = useState(false);
 
     // Версия найденного обновления; null — нет/не проверено. Проверку
     // запускает useUpdateCheck в раскладке вкладок, здесь только чтение.
@@ -86,11 +84,6 @@ export default function ProfileScreen() {
             key: 'settings',
             label: 'Настройки',
             onPress: () => router.push('/(journal)/settings'),
-        },
-        {
-            key: 'donate',
-            label: 'Поддержать проект',
-            onPress: () => setDonateVisible(true),
         },
         {
             key: 'feedback',
@@ -173,11 +166,6 @@ export default function ProfileScreen() {
                     Версия {nativeApplicationVersion}
                 </AppText>
             ) : null}
-
-            <DonateDialog
-                visible={donateVisible}
-                onClose={() => setDonateVisible(false)}
-            />
         </ScrollView>
     );
 }
